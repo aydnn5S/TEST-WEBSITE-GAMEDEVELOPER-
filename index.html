@@ -1,0 +1,358 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LuxForge — Game & Web Studio</title>
+  <meta name="description" content="LuxForge — premium game design and web development studio. Portfolio, services and contact." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#07060a; --card:#0f0e12; --muted:#9aa0a6; --gold:#d4af37; --glass: rgba(255,255,255,0.03);
+      --accent: linear-gradient(135deg,#ffd27a,#ffb86b);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial; background: radial-gradient(1200px 600px at 10% 10%, rgba(212,175,55,0.06), transparent), var(--bg); color:#e6e7eb; -webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin:0 auto;padding:28px}/* Nav */
+header{backdrop-filter:blur(6px);position:sticky;top:0;z-index:40;padding:14px 0}
+.nav{display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:12px;background:var(--gold);display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-weight:700;font-family:Playfair Display}
+nav ul{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+nav li{padding:8px 14px;border-radius:9px}
+nav li:hover{background:rgba(255,255,255,0.02)}
+.cta{margin-left:auto;display:flex;gap:10px}
+.btn{padding:10px 16px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer}
+.btn.gold{background:var(--gold);color:#0b0b0b;border:none;font-weight:600}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:36px 0}
+.hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:28px;border-radius:18px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+h1{font-family:Playfair Display,serif;font-size:42px;margin:0 0 8px;line-height:1.02}
+.lead{color:var(--muted);margin:0 0 18px}
+.meta{display:flex;gap:12px;align-items:center}
+.pill{padding:8px 12px;border-radius:999px;background:var(--glass);font-weight:600}
+
+/* Search */
+.search{display:flex;gap:8px;margin-top:18px}
+.search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.search button{padding:12px 14px;border-radius:12px;border:none;background:var(--gold);cursor:pointer}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+.card h3{margin:0 0 8px}
+.muted{color:var(--muted);font-size:14px}
+
+/* Portfolio */
+.portfolio{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tile{height:160px;border-radius:12px;background-size:cover;background-position:center;position:relative;overflow:hidden}
+.tile .overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.6));display:flex;align-items:flex-end;padding:12px}
+
+/* About & Services */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+
+footer{margin-top:32px;padding:28px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted)}
+
+/* Responsive */
+@media (max-width:1000px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}.portfolio{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:600px){.grid{grid-template-columns:1fr}.portfolio{grid-template-columns:1fr}.nav{flex-direction:column;align-items:flex-start}.cta{margin-left:0;width:100%;justify-content:space-between}}
+
+/* Router visibility */
+section.page{display:none;padding:26px 0}
+section.page.active{display:block}
+
+/* luxurious details */
+.accent-title{display:inline-block;background:linear-gradient(90deg,#fff 0%,#ffd27a 40%,#ffd27a 60%,#fff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand" style="cursor:pointer" onclick="navigate('/')">
+        <div class="logo">LF</div>
+        <div>
+          <div style="font-weight:700">LuxForge</div>
+          <div style="font-size:13px;color:var(--muted)">Game & Web Studio</div>
+        </div>
+      </div>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#/" onclick="navigate('/')">Home</a></li>
+          <li><a href="#/about" onclick="navigate('/about')">About</a></li>
+          <li><a href="#/portfolio" onclick="navigate('/portfolio')">Portfolio</a></li>
+          <li><a href="#/services" onclick="navigate('/services')">Services</a></li>
+          <li><a href="#/contact" onclick="navigate('/contact')">Contact</a></li>
+        </ul>
+      </nav><div class="cta">
+    <button class="btn" onclick="navigate('/contact')">Hire me</button>
+    <button class="btn gold" onclick="navigate('/portfolio')">View Work</button>
+  </div>
+</div>
+
+  </header>  <main class="container">
+    <!-- Home -->
+    <section id="/" class="page active">
+      <div class="hero">
+        <div class="hero-card">
+          <h1><span class="accent-title">LuxForge</span> — Crafting immersive games & elegant websites</h1>
+          <p class="lead">I design cinematic gameplay, beautiful UI and performant websites for premium indie studios and boutique brands. Combining art, code and strategy to create memorable digital experiences.</p>
+          <div class="meta">
+            <div class="pill">Founded 2023</div>
+            <div class="pill">Dhaka, Bangladesh</div>
+            <div class="pill">Game Engine: Unity & Godot</div>
+          </div><div class="search" style="margin-top:20px">
+        <input id="searchInput" placeholder="Search portfolio, services, blog..." aria-label="Search site" />
+        <button onclick="doSearch()">Search</button>
+      </div>
+
+      <div class="grid" id="searchResultsPreview">
+        <div class="card">
+          <h3>Premium RPG Prototype</h3>
+          <div class="muted">Procedural quests, cinematic combat, built in Unity</div>
+        </div>
+        <div class="card">
+          <h3>Studio Website — Aurora</h3>
+          <div class="muted">Design + Frontend, React + Tailwind</div>
+        </div>
+        <div class="card">
+          <h3>2D Mobile Puzzle</h3>
+          <div class="muted">Polished UX, live analytics & ad integration</div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);height:100%">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="LuxForge preview" style="width:100%;height:100%;object-fit:cover;display:block">
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <div class="card" style="flex:1">
+          <h4 style="margin:0">Availability</h4>
+          <div class="muted">Open for freelance & full-time collaboration</div>
+        </div>
+        <div class="card" style="width:180px;text-align:center">
+          <div style="font-size:18px;font-weight:700">$60/hr</div>
+          <div class="muted">Starting rate</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick portfolio -->
+  <h2 style="margin-top:28px">Selected works</h2>
+  <div class="portfolio" id="portfolioPreview">
+    <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1602524816776-9b8f4b2f0b0f?q=80&w=800&auto=format&fit=crop&s=placeholder')">
+      <div class="overlay"><div><strong>Rift of Echoes</strong><div class="muted">Action RPG — Unity</div></div></div>
+    </div>
+    <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=800&auto=format&fit=crop&s=placeholder')">
+      <div class="overlay"><div><strong>Aurora Studio</strong><div class="muted">Brand website — React</div></div></div>
+    </div>
+    <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=800&auto=format&fit=crop&s=placeholder')">
+      <div class="overlay"><div><strong>Puzzle Bloom</strong><div class="muted">Mobile puzzle — Godot</div></div></div>
+    </div>
+    <div class="tile" style="background-image:url('https://images.unsplash.com/photo-1526378722059-6f4f9b4b8f6b?q=80&w=800&auto=format&fit=crop&s=placeholder')">
+      <div class="overlay"><div><strong>Vault GUI</strong><div class="muted">Game UI pack — Tools</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- About -->
+<section id="/about" class="page">
+  <div class="hero-card">
+    <h2>About LuxForge</h2>
+    <div class="two-col" style="margin-top:16px">
+      <div>
+        <p class="muted">LuxForge was founded to bridge the best of classical game design and modern web craftsmanship. We focus on clean systems, delightful micro-interactions and strong storytelling. Work ranges from prototypes to launch-ready products.</p>
+        <h3>Skills & Tools</h3>
+        <ul class="muted">
+          <li>Unity (C#), Godot (GDScript)</li>
+          <li>React, Next.js, HTML/CSS, Vanilla JS</li>
+          <li>Shader design, level design, UX writing</li>
+        </ul>
+      </div>
+      <div>
+        <h3>The Process</h3>
+        <ol class="muted">
+          <li>Discovery & design sprint</li>
+          <li>Prototyping and user tests</li>
+          <li>Polish, analytics and launch</li>
+        </ol>
+        <h3>Fake Team</h3>
+        <div class="muted">
+          Lead Designer — Shabib Rahman<br>
+          Lead Developer — Aydin Hossain<br>
+          Art Director — Shayan Karim (Captain)
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio page -->
+<section id="/portfolio" class="page">
+  <h2>Portfolio — Full Collection</h2>
+  <div style="margin-top:12px">
+    <p class="muted">Click an item to view details (demo links are placeholders).</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:14px">
+      <!-- Portfolio items generated by JS -->
+      <div id="portfolioGrid" style="width:100%"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="/services" class="page">
+  <h2>Services</h2>
+  <div class="grid" style="margin-top:14px">
+    <div class="card">
+      <h3>Game Prototyping</h3>
+      <div class="muted">Rapid prototypes with playable loops to validate ideas</div>
+    </div>
+    <div class="card">
+      <h3>Full-Stack Web</h3>
+      <div class="muted">Brand sites, dashboards, e-commerce and landing pages</div>
+    </div>
+    <div class="card">
+      <h3>Game UI & HUD</h3>
+      <div class="muted">Polished HUDs, responsive menus and accessibility</div>
+    </div>
+    <div class="card">
+      <h3>Live Ops & Analytics</h3>
+      <div class="muted">Monetization, telemetry and retention flows</div>
+    </div>
+    <div class="card">
+      <h3>Tools & Plugins</h3>
+      <div class="muted">Editor tools, import pipelines and automation</div>
+    </div>
+    <div class="card">
+      <h3>Consulting</h3>
+      <div class="muted">Design reviews, portfolio audits & technical feasibility</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="/contact" class="page">
+  <div class="hero-card">
+    <h2>Contact</h2>
+    <p class="muted">I respond to serious inquiries and creative collaborations. Below is fake contact info for your project demo.</p>
+    <div style="display:flex;gap:18px;margin-top:16px;flex-wrap:wrap">
+      <div style="min-width:260px">
+        <strong>Email</strong>
+        <div class="muted">contact@luxforge.studio</div>
+        <strong style="margin-top:12px;display:block">Phone</strong>
+        <div class="muted">+880 1712 345678</div>
+        <strong style="margin-top:12px;display:block">Address</strong>
+        <div class="muted">123 Aurora Ave, Dhaka, Bangladesh</div>
+      </div>
+
+      <form id="contactForm" style="flex:1;min-width:280px">
+        <div style="display:flex;gap:8px;margin-bottom:8px">
+          <input required placeholder="Your name" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+          <input required placeholder="Email" style="flex:1;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit" />
+        </div>
+        <textarea required placeholder="Message" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;min-height:120px"></textarea>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button type="submit" class="btn gold">Send Message</button>
+          <button type="button" class="btn" onclick="fillDemo()">Fill Demo</button>
+        </div>
+        <div id="formMsg" style="margin-top:10px;color:var(--muted)"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+    <div>
+      <strong>LuxForge</strong> — © <span id="year"></span>
+      <div class="muted">Premium demos and mock projects — For portfolio / educational use only</div>
+    </div>
+    <div class="muted">Fake VAT# LF-2025-0001 • contact@luxforge.studio</div>
+  </div>
+</footer>
+
+  </main>  <script>
+    // Small SPA router
+    function navigate(path){
+      document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
+      const el = document.getElementById(path) || document.getElementById('/');
+      el.classList.add('active');
+      history.pushState({}, '', '#'+path);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    window.addEventListener('popstate',()=>{
+      const p = location.hash.replace('#','') || '/';
+      document.querySelectorAll('section.page').forEach(s=>s.classList.remove('active'));
+      (document.getElementById(p)||document.getElementById('/')).classList.add('active');
+    });
+
+    // Search across sample content
+    const db = [
+      {title:'Rift of Echoes',type:'Game',tags:['RPG','Unity'],desc:'Procedural RPG prototype with cinematic combat.'},
+      {title:'Aurora Studio',type:'Website',tags:['React','Brand'],desc:'A premium brand site with animated hero.'},
+      {title:'Puzzle Bloom',type:'Game',tags:['Mobile','Puzzle','Godot'],desc:'Casual puzzle with beautiful particles.'},
+      {title:'Vault GUI',type:'Toolkit',tags:['UI','Assets'],desc:'UI components for inventory & HUDs.'},
+      {title:'Studio Dashboard',type:'Website',tags:['Dashboard','Analytics'],desc:'Internal dashboard for game telemetry.'}
+    ];
+
+    function doSearch(){
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      if(!q) return alert('Please type something to search.');
+      const results = db.filter(item => (item.title+item.type+item.tags.join(' ')+item.desc).toLowerCase().includes(q));
+      if(results.length===0) alert('No results — try keywords like "RPG", "React", "puzzle".');
+      else showSearchResults(results);
+    }
+    function showSearchResults(results){
+      const preview = document.getElementById('searchResultsPreview');
+      preview.innerHTML = '';
+      results.forEach(r=>{
+        const div = document.createElement('div'); div.className='card';
+        div.innerHTML = `<h3>${r.title}</h3><div class="muted">${r.type} • ${r.tags.join(', ')}</div><p class="muted">${r.desc}</p>`;
+        preview.appendChild(div);
+      });
+      navigate('/portfolio');
+      renderPortfolio(results);
+    }
+
+    // Portfolio render
+    const portfolioGrid = document.getElementById('portfolioGrid');
+    function renderPortfolio(list = db){
+      portfolioGrid.innerHTML = '';
+      list.forEach((p, i)=>{
+        const card = document.createElement('div');
+        card.className='card';
+        card.style.minWidth='220px';
+        card.style.flex='1 1 260px';
+        card.innerHTML = `<h3>${p.title}</h3><div class="muted">${p.type} • ${p.tags.join(', ')}</div><p class="muted" style="margin-top:8px">${p.desc}</p><div style="margin-top:12px"><a href="#" onclick="alert('Demo link placeholder for ${p.title}')" class="btn">View demo</a></div>`;
+        portfolioGrid.appendChild(card);
+      });
+    }
+    renderPortfolio();
+
+    // Contact form (demo only)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      document.getElementById('formMsg').textContent = 'Message sent (demo). Thank you — we will reply to the fake address.';
+      this.reset();
+    });
+    function fillDemo(){
+      const f = document.getElementById('contactForm');
+      f.querySelectorAll('input,textarea')[0].value='Demo User';
+      f.querySelectorAll('input,textarea')[1].value='demo@example.com';
+      f.querySelectorAll('textarea')[0].value='Hello — this is a demo message from a school project.';
+    }
+
+    // Small utilities
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // keyboard: press / to focus search
+    window.addEventListener('keydown', e=>{ if(e.key==='/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){ e.preventDefault(); document.getElementById('searchInput').focus(); }});
+  </script></body>
+</html>
